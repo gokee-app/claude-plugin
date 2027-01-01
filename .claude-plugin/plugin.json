@@ -1,11 +1,19 @@
 {
   "name": "gokee",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "GoKee in Claude Code: its MCP, take a task or a routine on, wrap a session up, and the session named after the ticket.",
   "author": {
     "name": "GoKee",
     "url": "https://gokee.app"
   },
   "homepage": "https://gokee.app/docs/agents/mcp",
-  "privacyPolicyUrl": "https://gokee.app/privacy"
+  "privacyPolicyUrl": "https://gokee.app/privacy",
+  "userConfig": {
+    "token": {
+      "type": "string",
+      "title": "GoKee token",
+      "description": "Optional, \"Read and change\": each session's cost is then recorded by itself. Leave empty to skip.",
+      "sensitive": true
+    }
+  }
 }

@@ -17,9 +17,12 @@ Then `/mcp` and sign in to GoKee. If you had added the GoKee MCP by hand, you ca
 - `/gokee:do-routine ROUTINE-10` — run a routine, with your yes before any change.
 - `/gokee:wrap-up` — leave things written before `/clear`.
 
-The session is named "ID Title" after the task or routine (needs `node`). To see it under the prompt too, your status line
-can read it: `require("<plugin>/scripts/session-title.js").titleOf(session_id)`.
+The session is named "ID Title" after the task or routine (needs `node`).
 
+## Cost
+
+With a GoKee token in the plugin's settings, each session's cost is recorded on its task by a hook: no model call. Run
+`/gokee:setup-cost` once for the status line that gives the exact figure. 
 [Privacy](https://gokee.app/privacy)
 
 Generated from GoKee's repository: changes here are overwritten.

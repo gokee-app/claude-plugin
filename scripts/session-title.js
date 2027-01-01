@@ -12,22 +12,31 @@ function save(session, data) {
 }
 // One line, no control characters (a title is written by people and goes to the terminal).
 const clean = text => String(text || "").replace(/[\u0000-\u001f\u007f-\u009f]+/g, " ").trim().slice(0, 60);
-module.exports = { titleOf: session => clean(read(session).title) };
+// What is kept of a session: { title, applied, usd, auto, sent, failed, since }.
+const update = (session, more) => save(session, { since: new Date().toISOString(), ...read(session), ...more });
+// Whether report-cost.js is on (a token set, and its last try not refused), as the hook saw it.
+const costLine = kept => (kept.auto && !kept.failed
+  ? "Cost: recorded by itself, don't run the cost script nor write a figure"
+  : "Cost: not automatic, record it as your instructions say");
+module.exports = { titleOf: session => clean(read(session).title), read, update };
 
 if (require.main === module) {
   if (process.argv[2]) {
     const session = process.env.CLAUDE_CODE_SESSION_ID, title = clean(process.argv.slice(2).join(" "));
     if (!session) { console.error("No CLAUDE_CODE_SESSION_ID: run it from Claude Code"); process.exit(1); }
-    save(session, { title });
-    console.log(`Session: ${title}`);
+    update(session, { title });
+    console.log(`Session: ${title}\n${costLine(read(session))}`);
   } else {
     let input = "";
     process.stdin.on("data", d => { input += d; }).on("end", () => {
       let session = "";
       try { session = JSON.parse(input).session_id || ""; } catch { return; }
+      let auto = false;
+      try { auto = !!require("./report-cost").settings().token; } catch { /* no report-cost.js beside it */ }
+      if (session && (auto || read(session).auto)) update(session, { auto });
       const kept = read(session), title = clean(kept.title);
       if (!title || kept.applied === title) return;
-      save(session, { title, applied: title });
+      update(session, { applied: title });
       console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: "UserPromptSubmit", sessionTitle: title } }));
     });
   }

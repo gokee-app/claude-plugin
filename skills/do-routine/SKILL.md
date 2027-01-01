@@ -20,5 +20,5 @@ I want you to run the GoKee routine <routine>, for today. Talk to me in my langu
    yes), so whoever reads it next understands it.
 5. Write it up as one comment on the routine's day (`add_comment`, kind routine, date): the report in the shape the routine
    asks for, and what was proposed, approved, done and left.
-6. Cost, last: if this folder has `scripts/session-costs.js`, run it (`--session "$CLAUDE_CODE_SESSION_ID" --json`) and send
+6. Cost, last (none of it if naming the session said the cost is recorded by itself): if this folder has `scripts/session-costs.js`, run it (`--session "$CLAUDE_CODE_SESSION_ID" --json`) and send
    the run's entry with `record_session_costs`. Otherwise tell me the cost wasn't recorded; never make a figure up.

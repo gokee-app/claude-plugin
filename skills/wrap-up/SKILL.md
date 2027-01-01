@@ -21,7 +21,7 @@ with date; the cost entry with `routine`).
 3. Save to memory what was done in this session, what is left and the next step (if you have a memory).
 4. Branch and worktree: remove only your own, and only if the work is finished, merged to the main branch and nothing is
    uncommitted. Otherwise keep them and say so. Never touch another session's.
-5. Last, together: the cost (if this folder has `scripts/session-costs.js`, run it with
+5. Last, together: the cost (if naming the session, or `session-title.js`, said it is recorded by itself, only the comment, with no figure; else, if this folder has `scripts/session-costs.js`, run it with
    `--session "$CLAUDE_CODE_SESSION_ID" --json` and send it with `record_session_costs`; never make a figure up) and one
    comment: done, how it was checked, what is left and the next step, and the cost. Leave the status where the work is.
 6. Then say **"Ready to clear"**, or what is missing. I run /clear myself.
