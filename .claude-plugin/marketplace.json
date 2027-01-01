@@ -1,0 +1,14 @@
+{
+  "name": "gokee",
+  "owner": {
+    "name": "GoKee",
+    "url": "https://gokee.app"
+  },
+  "plugins": [
+    {
+      "name": "gokee",
+      "source": "./",
+      "description": "GoKee in Claude Code: its MCP, take a task or a routine on, wrap a session up, and the session named after the ticket."
+    }
+  ]
+}

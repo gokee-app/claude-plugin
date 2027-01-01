@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "gokee": {
+      "type": "http",
+      "url": "https://gokee.app/mcp"
+    }
+  }
+}
